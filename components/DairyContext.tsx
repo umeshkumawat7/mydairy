@@ -316,6 +316,15 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
 
   // Auth Readiness Gate
   useEffect(() => {
+    if (!auth) {
+      let cancelled = false;
+      Promise.resolve().then(() => {
+        if (!cancelled) setAuthReady(true);
+      });
+      return () => {
+        cancelled = true;
+      };
+    }
     const unsub = onAuthStateChanged(auth, (firebaseUser) => {
       setUser(firebaseUser);
       setAuthReady(true);
@@ -326,6 +335,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
   // Ensure root center document exists in Firestore before subcollection writes
   const ensureCenterDocument = useCallback(
     async (uid: string, profile: DairyCenterProfile) => {
+      if (!db) return;
       const userPath = `users/${uid}`;
       const ref = doc(db, 'users', uid);
       try {
@@ -353,6 +363,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
 
   // Hydrate from Firestore once authenticated (one-time bounded getDocs)
   const loadFromFirestore = useCallback(async (uid: string) => {
+    if (!db) return;
     setIsSyncing(true);
     try {
       const centerRef = doc(db, 'users', uid);
@@ -550,7 +561,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
       };
       setAuditLogs((prev) => [newLog, ...prev].slice(0, 40));
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         try {
           await ensureCenterDocument(curUid, center);
@@ -609,6 +620,10 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
 
   // Auth & Cloud Sync handlers
   const connectGoogleCloud = useCallback(async () => {
+    if (!auth || !db) {
+      showToast('Configure NEXT_PUBLIC_FIREBASE_* env vars to enable Cloud Backup');
+      return;
+    }
     try {
       setIsSyncing(true);
       const cred = await signInWithPopup(auth, googleProvider);
@@ -628,6 +643,10 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
   }, [center, ensureCenterDocument, showToast]);
 
   const disconnectGoogleCloud = useCallback(async () => {
+    if (!auth) {
+      showToast('Signed out locally');
+      return;
+    }
     try {
       await signOut(auth);
       showToast('Signed out of Cloud Backup');
@@ -639,7 +658,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
   const syncNow = useCallback(async () => {
     setIsSyncing(true);
     try {
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         await ensureCenterDocument(curUid, center);
 
@@ -715,7 +734,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
       const updated: DairyCenterProfile = { ...center, ...patch };
       setCenter(updated);
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         try {
           await ensureCenterDocument(curUid, updated);
@@ -765,7 +784,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
         return [saved, ...prev];
       });
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         const path = `users/${curUid}/farmers/${id}`;
         try {
@@ -828,7 +847,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
         id,
         shortDate: getShortDate(entryInput.date),
         time: existing?.time || getCurrentTimeLabel(),
-        synced: Boolean(auth.currentUser),
+        synced: Boolean(auth?.currentUser),
       };
 
       setMilkEntries((prev) => {
@@ -838,7 +857,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
         return [saved, ...prev];
       });
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         const path = `users/${curUid}/milkEntries/${id}`;
         try {
@@ -922,7 +941,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
         })
       );
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         const path = `users/${curUid}/khataEntries/${id}`;
         try {
@@ -971,7 +990,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
       };
       setBills((prev) => prev.map((b) => (b.id === billId ? updated : b)));
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         const safeBillId = sanitizeId(billId);
         const path = `users/${curUid}/bills/${safeBillId}`;
@@ -1096,7 +1115,7 @@ export function DairyProvider({ children }: { children: React.ReactNode }) {
         ),
       ]);
 
-      if (auth.currentUser?.uid) {
+      if (auth?.currentUser?.uid && db) {
         const curUid = auth.currentUser.uid;
         try {
           await ensureCenterDocument(curUid, center);
