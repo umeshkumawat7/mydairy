@@ -1,0 +1,6 @@
+{
+  "name": "DairyFlow",
+  "description": "Smart Milk Collection, Farmer Passbook, Khata & Billing Settlement for Dairy Centers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

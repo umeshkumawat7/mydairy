@@ -1,0 +1,183 @@
+{
+  "entities": {
+    "DairyCenter": {
+      "title": "DairyCenter",
+      "description": "Dairy collection center profile and settings owned by an authenticated operator.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "centerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "centerCode": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "operatorName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "autoPrint": { "type": "boolean" },
+        "language": { "type": "string", "enum": ["en", "hi"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "centerName", "village", "centerCode", "operatorName", "phone", "autoPrint", "language", "createdAt", "updatedAt"]
+    },
+    "Farmer": {
+      "title": "Farmer",
+      "description": "Registered dairy farmer supplying milk to the collection center.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 16, "pattern": "^[0-9]{1,8}$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 5, "maxLength": 24 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "milkType": { "type": "string", "enum": ["Cow", "Buffalo", "Both"] },
+        "active": { "type": "boolean" },
+        "upiId": { "type": "string", "maxLength": 100 },
+        "accountNumber": { "type": "string", "maxLength": 32 },
+        "ifscCode": { "type": "string", "maxLength": 16 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "code", "name", "phone", "village", "milkType", "active", "createdAt", "updatedAt"]
+    },
+    "MilkEntry": {
+      "title": "MilkEntry",
+      "description": "Individual shift milk collection entry with FAT, SNF, CLR, and calculated rate.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "farmerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "shift": { "type": "string", "enum": ["Morning", "Evening"] },
+        "milkType": { "type": "string", "enum": ["Cow", "Buffalo"] },
+        "quantity": { "type": "number" },
+        "fat": { "type": "number" },
+        "snf": { "type": "number" },
+        "clr": { "type": "number" },
+        "rate": { "type": "number" },
+        "amount": { "type": "number" },
+        "time": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "synced": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "farmerId", "farmerCode", "farmerName", "date", "shift", "milkType", "quantity", "fat", "snf", "rate", "amount", "time", "synced", "createdAt", "updatedAt"]
+    },
+    "KhataEntry": {
+      "title": "KhataEntry",
+      "description": "Cash advance or Pashu Aahar cattle feed deduction entry in farmer ledger.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "farmerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "date": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "entryType": { "type": "string", "enum": ["advance", "feed"] },
+        "itemName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "quantity": { "type": "number" },
+        "ratePerUnit": { "type": "number" },
+        "amount": { "type": "number" },
+        "notes": { "type": "string", "maxLength": 240 },
+        "notifyFarmer": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "farmerId", "farmerCode", "farmerName", "date", "entryType", "itemName", "quantity", "ratePerUnit", "amount", "notifyFarmer", "createdAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "10-day cycle settlement bill for a farmer.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "farmerCode": { "type": "string", "minLength": 1, "maxLength": 16 },
+        "farmerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "village": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cycleId": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "cycleLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "totalLitres": { "type": "number" },
+        "milkAmount": { "type": "number" },
+        "deductions": { "type": "number" },
+        "carryForward": { "type": "number" },
+        "netPayable": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["Cash", "UPI", "Bank Transfer"] },
+        "status": { "type": "string", "enum": ["pending", "paid"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "farmerId", "farmerCode", "farmerName", "village", "cycleId", "cycleLabel", "totalLitres", "milkAmount", "deductions", "carryForward", "netPayable", "paidAmount", "paymentMode", "status", "createdAt", "updatedAt"]
+    },
+    "RateChart": {
+      "title": "RateChart",
+      "description": "FAT/SNF rate chart configuration for Cow or Buffalo milk.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "milkType": { "type": "string", "enum": ["Cow", "Buffalo"] },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "format": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "effectiveFrom": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "dateRangeLabel": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "status": { "type": "string", "enum": ["active", "archived"] },
+        "fatMin": { "type": "number" },
+        "fatMax": { "type": "number" },
+        "snfMin": { "type": "number" },
+        "snfMax": { "type": "number" },
+        "rateMin": { "type": "number" },
+        "rateMax": { "type": "number" },
+        "baseRate": { "type": "number" },
+        "fatFactor": { "type": "number" },
+        "snfFactor": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "milkType", "title", "format", "effectiveFrom", "dateRangeLabel", "fileName", "status", "fatMin", "fatMax", "snfMin", "snfMax", "rateMin", "rateMax", "baseRate", "fatFactor", "snfFactor", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable activity audit log entry for operator actions.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "meta": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "badge": { "type": "string", "enum": ["Synced", "Logged"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "meta", "badge", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/DairyCenter" },
+      "description": "Dairy collection center profile and settings per authenticated owner."
+    },
+    "/users/{userId}/farmers/{farmerId}": {
+      "schema": { "$ref": "#/entities/Farmer" },
+      "description": "Farmers belonging to the dairy center."
+    },
+    "/users/{userId}/milkEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/MilkEntry" },
+      "description": "Daily morning and evening milk collection entries."
+    },
+    "/users/{userId}/khataEntries/{khataId}": {
+      "schema": { "$ref": "#/entities/KhataEntry" },
+      "description": "Farmer cash advances and Pashu Aahar feed deductions."
+    },
+    "/users/{userId}/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "10-day cycle settlement bills and payment records."
+    },
+    "/users/{userId}/rateCharts/{chartId}": {
+      "schema": { "$ref": "#/entities/RateChart" },
+      "description": "Active and archived FAT/SNF rate charts for Cow and Buffalo milk."
+    },
+    "/users/{userId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Immutable audit trail of operator actions."
+    }
+  }
+}

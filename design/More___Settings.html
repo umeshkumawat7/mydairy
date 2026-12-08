@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — More &amp; Settings</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between">
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">More &amp; Settings</h1>
+      <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+        <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+        Online
+      </span>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-8 flex flex-col gap-gutter-lg">
+
+      <!-- Dairy Profile Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="Dairy Center Profile" class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span class="w-12 h-12 shrink-0 rounded-full bg-primary text-on-primary font-headline text-title-lg inline-flex items-center justify-center" data-design-text-token="title-lg">SK</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Shree Krishna Dairy</h2>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Behpur Center • Code: SKD-042</span>
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">Operator: Vijay Patel</span>
+          </div>
+        </div>
+        <button type="button" aria-label="Edit dairy profile" class="w-12 h-12 shrink-0 rounded-md inline-flex items-center justify-center text-on-surface-variant hover:bg-surface-variant">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">chevron_right</span>
+        </button>
+      </section>
+
+      <!-- Hardware & Sync Setup Card -->
+      <section aria-label="Printer and Sync Setup" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Printer &amp; Sync</h2>
+        <div class="bg-surface border border-outline rounded-md divide-y divide-outline">
+          <!-- Bluetooth Printer -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 shrink-0 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+              </span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bluetooth Thermal Printer</span>
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">58mm PosPrint • Connected</span>
+              </div>
+            </div>
+            <button type="button" class="min-h-12 px-3 rounded-md border border-primary text-primary font-label text-label-sm shrink-0 hover:bg-primary-container">
+              <span data-design-text-token="label-sm">Test Print</span>
+            </button>
+          </div>
+
+          <!-- Offline Cloud Sync -->
+          <div class="p-gutter-lg flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 shrink-0 rounded-md bg-primary-container text-primary inline-flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">cloud_done</span>
+              </span>
+              <div class="flex flex-col gap-0.5 min-w-0">
+                <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Offline Cloud Sync</span>
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Last synced 2 mins ago</span>
+              </div>
+            </div>
+            <button type="button" class="min-h-12 px-3 rounded-md border border-outline-strong text-on-surface font-label text-label-sm shrink-0 hover:bg-surface-variant">
+              <span data-design-text-token="label-sm">Sync Now</span>
+            </button>
+          </div>
+
+          <!-- Auto-Print Toggle -->
+          <label class="p-gutter-lg min-h-12 flex items-center justify-between gap-gutter-md cursor-pointer select-none">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Auto-Print Milk Slips</span>
+            <input type="checkbox" checked class="sr-only peer">
+            <span class="w-11 h-6 shrink-0 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+              <span class="w-5 h-5 rounded-full bg-surface"></span>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Management & Settings Links -->
+      <section aria-label="Center Management" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Center Management</h2>
+        <div class="bg-surface border border-outline rounded-md divide-y divide-outline">
+          <a href="../rate-chart-manager/RateChartManager.html" class="min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-surface-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">table_chart</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rate Charts (Cow &amp; Buffalo)</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="../khata-entry/KhataEntry.html" class="min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-surface-variant">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">inventory_2</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pashu Aahar Inventory</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-headline-md" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <div class="min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-primary text-title-lg" aria-hidden="true">translate</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">App Language</span>
+            </div>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">English</span>
+          </div>
+
+          <a href="../login-otp/LoginOtp.html" class="min-h-12 px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm hover:bg-error-container">
+            <div class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-error text-title-lg" aria-hidden="true">logout</span>
+              <span class="font-title text-title-md text-error" data-design-text-token="title-md">Logout</span>
+            </div>
+            <span class="material-symbols-outlined text-error text-headline-md" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Audit Log Preview -->
+      <section aria-label="Activity Audit Log" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Audit Log</h2>
+          <a href="#" class="font-label text-label-sm text-primary" data-design-text-token="label-sm">View All</a>
+        </div>
+        <div class="bg-surface border border-outline rounded-md divide-y divide-outline">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">#104 Milk Entry Saved (5.5 L)</span>
+              <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">08 Dec • 07:42 AM • Vijay Patel</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Synced</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Buffalo Rate Chart Validated</span>
+              <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">08 Dec • 06:55 AM • Vijay Patel</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Logged</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar (Active Tab: More) -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 items-center">
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../farmers-directory/FarmersDirectory.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Farmers</span>
+      </a>
+      <a href="../milk-collection-entry/MilkCollectionEntry.html" class="flex flex-col items-center justify-center -mt-4">
+        <span class="inline-flex items-center justify-center w-14 h-12 rounded-full bg-primary text-on-primary border-4 border-background">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+        </span>
+        <span class="font-label text-label-sm text-primary mt-0.5" data-design-text-token="label-sm">Collect</span>
+      </a>
+      <a href="../billing-cycle-settlement/BillingCycleSettlement.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Billing</span>
+      </a>
+      <a href="MoreSettings.html" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">more_horiz</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

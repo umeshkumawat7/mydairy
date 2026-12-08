@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Milk Collection Entry</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <h1 class="font-headline text-title-lg text-on-surface shrink-0" data-design-text-token="title-lg">Milk Collection</h1>
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <button type="button" class="px-2.5 py-1.5 rounded-full bg-surface-variant text-on-surface font-label text-label-sm tabular-nums inline-flex items-center whitespace-nowrap">
+          <span data-design-text-token="label-sm">Morning • 08 Dec</span>
+        </button>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none whitespace-nowrap">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Auto-Print</span>
+          <input type="checkbox" checked class="sr-only peer">
+          <span class="w-9 h-5 rounded-full bg-primary p-0.5 flex items-center justify-end transition-colors duration-state-change">
+            <span class="w-4 h-4 rounded-full bg-surface"></span>
+          </span>
+        </label>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-6 flex flex-col gap-gutter-lg">
+
+      <!-- Farmer Selection Card -->
+      <!-- COMPONENT: card-elevated -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="Farmer selection" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-end gap-gutter-sm">
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Farmer Code</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-on-surface-variant text-title-lg absolute left-3 pointer-events-none" aria-hidden="true">tag</span>
+              <input type="text" inputmode="numeric" value="104" class="w-full min-h-12 pl-10 pr-gutter-md rounded-md bg-surface border border-outline-strong text-on-surface font-headline text-headline-md tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            </div>
+          </label>
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Search farmer" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-md bg-surface border border-outline-strong text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">search</span>
+          </button>
+        </div>
+
+        <!-- Auto-filled Farmer Info & Milk Type Toggle -->
+        <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ramesh Patel • Behpur</span>
+          </div>
+          <div class="bg-surface-variant rounded-full p-1 inline-grid grid-cols-2 gap-1 shrink-0">
+            <button type="button" class="min-h-9 px-2.5 rounded-full text-on-surface-variant font-label text-label-sm">
+              <span data-design-text-token="label-sm">Cow</span>
+            </button>
+            <button type="button" class="min-h-9 px-2.5 rounded-full bg-primary text-on-primary font-label text-label-sm">
+              <span data-design-text-token="label-sm">Buffalo</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Measurement Input Grid -->
+      <section aria-label="Milk Measurements" class="grid grid-cols-2 gap-gutter-md">
+        <!-- Quantity (Litre) -->
+        <!-- COMPONENT: input-field-text -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Quantity (Litre)</span>
+          <input type="text" inputmode="decimal" value="5.50" class="w-full min-h-12 px-gutter-md rounded-sm bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+
+        <!-- FAT % -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">FAT %</span>
+          <input type="text" inputmode="decimal" value="6.8" class="w-full min-h-12 px-gutter-md rounded-sm bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+
+        <!-- SNF % -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SNF %</span>
+          <input type="text" inputmode="decimal" value="8.9" class="w-full min-h-12 px-gutter-md rounded-sm bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+
+        <!-- CLR (Optional) -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="bg-surface border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">CLR (Optional)</span>
+          <input type="text" inputmode="decimal" value="28.5" class="w-full min-h-12 px-gutter-md rounded-sm bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+        </label>
+      </section>
+
+      <!-- Live Rate Calculation Banner -->
+      <section aria-label="Live Rate Calculation" class="bg-primary-container border border-primary rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-0.5">
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Rate / Litre</span>
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-headline-md text-on-primary-container tabular-nums" data-design-text-token="headline-md">₹52.40</span>
+            <button type="button" aria-label="Edit rate per litre" class="p-1 rounded-sm text-primary hover:bg-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col items-end gap-0.5">
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Total Amount</span>
+          <span class="font-display text-display-lg-mobile text-primary tabular-nums" data-design-text-token="display-lg-mobile">₹288.20</span>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar (Above Bottom Nav) -->
+    <div class="sticky bottom-[72px] z-20 bg-surface border-t border-outline px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-secondary -->
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-[35%] min-h-12 px-gutter-md rounded-md bg-surface text-on-surface border border-outline-strong font-label text-label-lg flex items-center justify-center hover:bg-surface-variant transition-colors duration-state-change">
+        <span data-design-text-token="label-lg">Save Only</span>
+      </a>
+
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-[65%] min-h-12 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-gutter-sm hover:opacity-95 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+        <span data-design-text-token="label-lg">Save &amp; Print</span>
+      </a>
+    </div>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 items-center">
+      <a href="../home-dashboard/HomeDashboard.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../farmers-directory/FarmersDirectory.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Farmers</span>
+      </a>
+      <a href="MilkCollectionEntry.html" aria-current="page" class="flex flex-col items-center justify-center -mt-4">
+        <span class="inline-flex items-center justify-center w-14 h-12 rounded-full bg-primary text-on-primary border-4 border-background">
+          <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </span>
+        <span class="font-label text-label-sm text-primary mt-0.5" data-design-text-token="label-sm">Collect</span>
+      </a>
+      <a href="../billing-cycle-settlement/BillingCycleSettlement.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Billing</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">more_horiz</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

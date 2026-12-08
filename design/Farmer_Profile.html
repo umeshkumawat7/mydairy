@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Farmer Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar (No Bottom Nav) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../farmers-directory/FarmersDirectory.html" aria-label="Back to Farmers Directory" class="w-12 h-12 -ml-2 rounded-md inline-flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Farmer Profile</h1>
+      </div>
+      <a href="../add-farmer/AddFarmer.html" aria-label="Edit farmer profile" class="w-12 h-12 -mr-2 rounded-md inline-flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">edit</span>
+      </a>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-8 flex flex-col gap-gutter-lg">
+
+      <!-- Farmer Header Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="Farmer identity" class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-md min-w-0">
+          <span data-component-id="badge-farmer-code" data-component-type="badge" data-component-variant="soft-green" class="inline-flex items-center justify-center w-12 h-12 shrink-0 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg tabular-nums" data-design-text-token="label-lg">#104</span>
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Ramesh Patel</h2>
+              <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Buffalo</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Behpur • +91 98260 11223</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" aria-label="Call Ramesh Patel" class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center hover:opacity-90">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+          </button>
+          <button type="button" aria-label="WhatsApp Ramesh Patel" class="w-10 h-10 rounded-full bg-primary-container text-primary inline-flex items-center justify-center hover:opacity-90">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">chat</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Current Cycle Balance Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="h-1.5 w-full bg-primary" aria-hidden="true"></div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Current Cycle (01 Dec – 10 Dec)</span>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Milk Total</span>
+              <span class="font-headline text-title-lg text-on-surface tabular-nums" data-design-text-token="title-lg">₹4,200</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Advance / Feed</span>
+              <span class="font-headline text-title-lg text-error tabular-nums" data-design-text-token="title-lg">-₹750</span>
+            </div>
+            <div class="flex flex-col gap-0.5 text-right">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Net Payable</span>
+              <span class="font-headline text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">₹3,450</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Quick Action Strip -->
+      <section aria-label="Khata actions" class="grid grid-cols-2 gap-gutter-md">
+        <a href="../khata-entry/KhataEntry.html" class="min-h-12 px-gutter-md rounded-md bg-surface border border-outline-strong text-on-surface font-label text-label-lg flex items-center justify-center hover:bg-surface-variant transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">+ Give Advance</span>
+        </a>
+        <a href="../khata-entry/KhataEntry.html" class="min-h-12 px-gutter-md rounded-md bg-surface border border-primary text-primary font-label text-label-lg flex items-center justify-center hover:bg-primary-container transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">+ Pashu Aahar</span>
+        </a>
+      </section>
+
+      <!-- Segmented Tabs Bar -->
+      <section aria-label="Farmer ledger tabs" class="bg-surface border border-outline rounded-md p-1 grid grid-cols-3 gap-1">
+        <button type="button" class="min-h-12 px-2 rounded-sm bg-primary text-on-primary font-label text-label-sm whitespace-nowrap">
+          <span data-design-text-token="label-sm">Milk Passbook</span>
+        </button>
+        <button type="button" class="min-h-12 px-2 rounded-sm text-on-surface-variant font-label text-label-sm whitespace-nowrap hover:bg-surface-variant">
+          <span data-design-text-token="label-sm">Khata / Cuts</span>
+        </button>
+        <button type="button" class="min-h-12 px-2 rounded-sm text-on-surface-variant font-label text-label-sm whitespace-nowrap hover:bg-surface-variant">
+          <span data-design-text-token="label-sm">Past Bills</span>
+        </button>
+      </section>
+
+      <!-- Milk Passbook List -->
+      <section aria-label="Milk Passbook Entries" class="bg-surface border border-outline rounded-md divide-y divide-outline">
+        <!-- Row 1 -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">08 Dec</span>
+              <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Morning</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5.5 L • Fat 6.8 • SNF 8.9</span>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹288.20</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">@₹52.40</span>
+          </div>
+        </div>
+
+        <!-- Row 2 -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">07 Dec</span>
+              <span class="px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Evening</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5.0 L • Fat 6.6 • SNF 8.8</span>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹255.00</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">@₹51.00</span>
+          </div>
+        </div>
+
+        <!-- Row 3 -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">07 Dec</span>
+              <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Morning</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6.0 L • Fat 6.9 • SNF 9.0</span>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹321.00</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">@₹53.50</span>
+          </div>
+        </div>
+
+        <!-- Row 4 -->
+        <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <div class="flex flex-col gap-0.5">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">06 Dec</span>
+              <span class="px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface font-label text-label-sm" data-design-text-token="label-sm">Evening</span>
+            </div>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5.2 L • Fat 6.7 • SNF 8.8</span>
+          </div>
+          <div class="flex flex-col items-end">
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹269.36</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">@₹51.80</span>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

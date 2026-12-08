@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-title-lg text-on-surface leading-tight" data-design-text-token="title-lg">Shree Krishna Dairy</h1>
+        <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">08 Dec 2026</span>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <!-- COMPONENT: badge-success -->
+        <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">
+          <span class="w-2 h-2 rounded-full bg-primary" aria-hidden="true"></span>
+          <span data-design-text-token="label-sm">Synced</span>
+        </span>
+        <button type="button" aria-label="Bluetooth thermal printer connected" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-primary-container text-primary">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">print</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-8 flex flex-col gap-gutter-lg">
+
+      <!-- Shift Selector Strip -->
+      <section aria-label="Shift selector" class="flex items-center justify-between gap-gutter-md">
+        <div class="flex-1 bg-surface border border-outline rounded-full p-1 grid grid-cols-2 gap-1">
+          <button type="button" class="min-h-12 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">wb_sunny</span>
+            <span data-design-text-token="label-lg">Morning</span>
+          </button>
+          <button type="button" class="min-h-12 rounded-full bg-surface text-on-surface-variant font-label text-label-lg flex items-center justify-center gap-1.5 hover:bg-surface-variant transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">nights_stay</span>
+            <span data-design-text-token="label-lg">Evening</span>
+          </button>
+        </div>
+        <button type="button" aria-label="Select shift date" class="w-12 h-12 shrink-0 rounded-md bg-surface border border-outline text-on-surface flex items-center justify-center hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">calendar_today</span>
+        </button>
+      </section>
+
+      <!-- Hero Shift Summary Card -->
+      <!-- COMPONENT: card-elevated -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md overflow-hidden flex flex-col">
+        <div class="h-1.5 w-full bg-primary" aria-hidden="true"></div>
+        <div class="p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Milk</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">142.5 L</span>
+            </div>
+            <div class="flex flex-col gap-0.5">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Avg Fat/SNF</span>
+              <span class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">6.4 / 8.8</span>
+            </div>
+            <div class="flex flex-col gap-0.5 text-right">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Amount</span>
+              <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">₹7,420</span>
+            </div>
+          </div>
+
+          <div class="pt-gutter-md border-t border-outline flex items-center justify-between gap-gutter-xs flex-wrap">
+            <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Cow: 42.0 L</span>
+            <span class="px-2.5 py-1 rounded-sm bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Buffalo: 100.5 L</span>
+            <span class="px-2.5 py-1 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">Farmers: 28/45</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Quick Actions (2x2 Grid) -->
+      <section aria-label="Quick Actions" class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Quick Actions</h2>
+        <div class="grid grid-cols-2 items-stretch gap-gutter-md">
+          <!-- COMPONENT: card-interactive -->
+          <a href="../milk-collection-entry/MilkCollectionEntry.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="h-full min-h-24 bg-primary-container border border-primary rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change hover:opacity-95">
+            <span class="material-symbols-outlined text-primary text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">add_circle</span>
+            <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Milk Entry</span>
+          </a>
+
+          <!-- COMPONENT: card-interactive-2 -->
+          <a href="../khata-entry/KhataEntry.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full min-h-24 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">currency_rupee</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Advance / Udhaar</span>
+          </a>
+
+          <a href="../khata-entry/KhataEntry.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full min-h-24 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">inventory_2</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Pashu Aahar</span>
+          </a>
+
+          <a href="../rate-chart-manager/RateChartManager.html" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="h-full min-h-24 bg-surface border border-outline rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-sm transition-colors duration-state-change hover:bg-surface-variant">
+            <span class="material-symbols-outlined text-primary text-headline-lg" aria-hidden="true">table_chart</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Rate Chart</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Recent Entries Section -->
+      <section aria-label="Recent Entries" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Recent Entries</h2>
+          <a href="../shift-entries/ShiftEntries.html" class="font-label text-label-lg text-primary min-h-12 inline-flex items-center" data-design-text-token="label-lg">View All</a>
+        </div>
+
+        <div class="bg-surface border border-outline rounded-md divide-y divide-outline">
+          <!-- Row 1 -->
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#104</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ramesh Patel</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Buffalo</span>
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">5.5 L • Fat 6.8 • SNF 8.9</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹288.20</span>
+              <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Synced">check_circle</span>
+            </div>
+          </div>
+
+          <!-- Row 2 -->
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#108</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Suresh Yadav</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-surface-variant text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Cow</span>
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">8.0 L • Fat 4.2 • SNF 8.5</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹304.00</span>
+              <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Synced">check_circle</span>
+            </div>
+          </div>
+
+          <!-- Row 3 -->
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#112</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Kiran Desai</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Buffalo</span>
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">6.2 L • Fat 7.1 • SNF 9.0</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹341.00</span>
+              <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Synced">check_circle</span>
+            </div>
+          </div>
+
+          <!-- Row 4 -->
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center w-10 h-10 shrink-0 rounded-full bg-surface-variant text-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">#119</span>
+              <div class="flex flex-col min-w-0">
+                <div class="flex items-center gap-gutter-sm flex-wrap">
+                  <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mahesh Verma</span>
+                  <span class="px-2 py-0.5 rounded-sm bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Buffalo</span>
+                </div>
+                <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">4.8 L • Fat 6.5 • SNF 8.7</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">₹240.00</span>
+              <span class="material-symbols-outlined text-primary text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-label="Synced">check_circle</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Primary Navigation" class="sticky bottom-0 z-30 bg-surface border-t border-outline px-2 py-1.5 grid grid-cols-5 items-center">
+      <a href="HomeDashboard.html" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-primary">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <a href="../farmers-directory/FarmersDirectory.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Farmers</span>
+      </a>
+      <a href="../milk-collection-entry/MilkCollectionEntry.html" class="flex flex-col items-center justify-center -mt-4">
+        <span class="inline-flex items-center justify-center w-14 h-12 rounded-full bg-primary text-on-primary border-4 border-background">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">water_drop</span>
+        </span>
+        <span class="font-label text-label-sm text-primary mt-0.5" data-design-text-token="label-sm">Collect</span>
+      </a>
+      <a href="../billing-cycle-settlement/BillingCycleSettlement.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Billing</span>
+      </a>
+      <a href="../more-settings/MoreSettings.html" class="min-h-12 flex flex-col items-center justify-center gap-0.5 text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">more_horiz</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </a>
+    </nav>
+
+  </div>
+
+
+</body></html>

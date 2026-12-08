@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Login &amp; OTP Verification</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col justify-between px-gutter-lg py-gutter-lg">
+
+    <!-- Top Minimal Header -->
+    <header class="flex items-center justify-end">
+      <div class="bg-surface border border-outline rounded-full p-1 inline-flex items-center gap-1" role="group" aria-label="Language toggle">
+        <button type="button" class="min-h-9 px-3 rounded-full text-on-surface-variant font-label text-label-sm">
+          <span data-design-text-token="label-sm">हिन्दी</span>
+        </button>
+        <button type="button" class="min-h-9 px-3 rounded-full bg-primary text-on-primary font-label text-label-sm">
+          <span data-design-text-token="label-sm">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Centered Auth Content -->
+    <main class="flex-1 flex flex-col justify-center gap-gutter-xl py-gutter-xl">
+
+      <!-- Brand Hero Section -->
+      <section aria-label="DairyFlow Brand" class="flex flex-col items-center text-center gap-gutter-md">
+        <div class="w-16 h-16 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">water_drop</span>
+        </div>
+        <div class="flex flex-col gap-1">
+          <h1 class="font-display text-display-lg-mobile text-on-surface" data-design-text-token="display-lg-mobile">DairyFlow</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Smart Milk Collection &amp; Khata</p>
+        </div>
+      </section>
+
+      <!-- Login & OTP Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="Dairy Owner Login" class="bg-surface border border-outline rounded-md p-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Dairy Owner Login</h2>
+
+        <!-- Registered Phone Row -->
+        <div class="bg-surface-variant rounded-md px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">+91 98260 00112</span>
+          <button type="button" class="font-label text-label-lg text-primary hover:underline px-2 py-1">
+            <span data-design-text-token="label-lg">Edit</span>
+          </button>
+        </div>
+
+        <!-- 4-Digit OTP Boxes -->
+        <div class="flex flex-col gap-gutter-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Enter 4-Digit OTP sent via SMS</span>
+          <div class="grid grid-cols-4 gap-gutter-md">
+            <input type="text" inputmode="numeric" maxlength="1" value="4" aria-label="OTP digit 1" class="w-full h-14 text-center rounded-md bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" value="8" aria-label="OTP digit 2" class="w-full h-14 text-center rounded-md bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" value="2" aria-label="OTP digit 3" class="w-full h-14 text-center rounded-md bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+            <input type="text" inputmode="numeric" maxlength="1" value="9" aria-label="OTP digit 4" class="w-full h-14 text-center rounded-md bg-surface border-2 border-primary text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Resend Row -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Didn&#39;t receive code?</span>
+          <span class="font-label text-label-sm text-on-warning-container tabular-nums" data-design-text-token="label-sm">Resend in 00:24</span>
+        </div>
+
+        <!-- Verify & Login CTA -->
+        <a href="../home-dashboard/HomeDashboard.html" data-component-id="button-cta" data-component-type="button" data-component-variant="primary" class="w-full min-h-12 py-3.5 px-gutter-lg rounded-md bg-primary text-on-primary font-label text-label-lg flex items-center justify-center hover:opacity-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg">Verify &amp; Login</span>
+        </a>
+      </section>
+
+    </main>
+
+    <!-- Subtle Footer Note -->
+    <footer class="py-gutter-md flex items-center justify-center gap-1.5 text-on-surface-variant">
+      <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+      <span class="font-label text-label-sm" data-design-text-token="label-sm">100% Offline-Ready • Daily Cloud Backup</span>
+    </footer>
+
+  </div>
+
+
+</body></html>

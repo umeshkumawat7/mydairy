@@ -1,0 +1,202 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Rate Chart Manager</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar (No Bottom Nav) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../more-settings/MoreSettings.html" aria-label="Back to More and Settings" class="w-12 h-12 -ml-2 rounded-md inline-flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Rate Charts</h1>
+      </div>
+      <a href="../upload-rate-chart/UploadRateChart.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-12 px-4 rounded-full bg-primary text-on-primary font-label text-label-sm inline-flex items-center gap-1 whitespace-nowrap hover:opacity-95 transition-colors duration-state-change">
+        <span data-design-text-token="label-sm">+ Upload New</span>
+      </a>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-8 flex flex-col gap-gutter-lg">
+
+      <!-- Milk Type Tabs -->
+      <section aria-label="Milk Type Charts" class="bg-surface border border-outline rounded-md p-1.5 grid grid-cols-2 gap-1.5">
+        <button type="button" class="min-h-12 px-3 rounded-sm bg-primary text-on-primary font-label text-label-lg">
+          <span data-design-text-token="label-lg">Buffalo Charts</span>
+        </button>
+        <button type="button" class="min-h-12 px-3 rounded-sm text-on-surface-variant font-label text-label-lg hover:bg-surface-variant">
+          <span data-design-text-token="label-lg">Cow Charts</span>
+        </button>
+      </section>
+
+      <!-- Active Rate Chart Card -->
+      <article aria-label="Active Rate Chart" class="bg-surface border-2 border-primary rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Buffalo FAT + SNF Matrix</h2>
+          <span class="px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm shrink-0" data-design-text-token="label-sm">ACTIVE</span>
+        </header>
+
+        <div class="flex items-center gap-1.5 text-on-surface-variant flex-wrap">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">calendar_today</span>
+          <span class="font-body text-label-sm tabular-nums" data-design-text-token="label-sm">Effective From: 01 Dec 2026 • 45 FAT × 16 SNF Grid</span>
+        </div>
+
+        <!-- Range Summary Strip -->
+        <div class="bg-surface-variant rounded-sm p-gutter-md grid grid-cols-3 gap-gutter-xs text-center tabular-nums">
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">FAT: 5.0%–9.5%</span>
+          </div>
+          <div class="flex flex-col border-x border-outline-strong px-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">SNF: 8.0%–9.5%</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm">₹38.00–₹68.50/L</span>
+          </div>
+        </div>
+
+        <!-- Bottom Action Buttons -->
+        <footer class="grid grid-cols-2 gap-gutter-md">
+          <button type="button" class="min-h-12 px-3 rounded-md bg-surface border border-outline-strong text-on-surface font-label text-label-lg hover:bg-surface-variant transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">View Matrix Grid</span>
+          </button>
+          <a href="../upload-rate-chart/UploadRateChart.html" class="min-h-12 px-3 rounded-md bg-primary-container text-on-primary-container font-label text-label-lg flex items-center justify-center hover:opacity-95 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Test Rate</span>
+          </a>
+        </footer>
+      </article>
+
+      <!-- Archived / Old Rate Charts -->
+      <section aria-label="Archived Rate Charts" class="flex flex-col gap-gutter-md">
+        <h2 class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Archived / Old Rate Charts</h2>
+
+        <!-- Archived Card 1 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Buffalo FAT + SNF Matrix</h3>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">15 Nov – 30 Nov 2026 • Archived</span>
+          </div>
+          <button type="button" class="min-h-12 px-4 rounded-md bg-surface border border-outline-strong text-on-surface font-label text-label-sm shrink-0 hover:bg-surface-variant">
+            <span data-design-text-token="label-sm">View</span>
+          </button>
+        </article>
+
+        <!-- Archived Card 2 -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-0.5 min-w-0">
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Buffalo FAT + SNF Matrix</h3>
+            <span class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">01 Nov – 14 Nov 2026 • Archived</span>
+          </div>
+          <button type="button" class="min-h-12 px-4 rounded-md bg-surface border border-outline-strong text-on-surface font-label text-label-sm shrink-0 hover:bg-surface-variant">
+            <span data-design-text-token="label-sm">View</span>
+          </button>
+        </article>
+      </section>
+
+    </main>
+
+  </div>
+
+
+</body></html>

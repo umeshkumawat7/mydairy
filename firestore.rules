@@ -1,0 +1,380 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net: Deny all by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Global Primitives ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function centerExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    // --- Validation Blueprints ---
+    function isValidDairyCenter(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'centerName', 'village', 'centerCode',
+          'operatorName', 'phone', 'autoPrint', 'language',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'centerName', 'village', 'centerCode',
+          'operatorName', 'phone', 'autoPrint', 'language',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.centerName is string && data.centerName.size() >= 1 && data.centerName.size() <= 120
+        && data.village is string && data.village.size() >= 1 && data.village.size() <= 120
+        && data.centerCode is string && data.centerCode.size() >= 1 && data.centerCode.size() <= 32
+        && data.operatorName is string && data.operatorName.size() >= 1 && data.operatorName.size() <= 100
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 24
+        && data.autoPrint is bool
+        && data.language in ['en', 'hi']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFarmer(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'code', 'name', 'phone', 'village',
+          'milkType', 'active', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'code', 'name', 'phone', 'village',
+          'milkType', 'active', 'upiId', 'accountNumber', 'ifscCode',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 16 && data.code.matches('^[0-9]{1,8}$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.phone is string && data.phone.size() >= 5 && data.phone.size() <= 24
+        && data.village is string && data.village.size() >= 1 && data.village.size() <= 120
+        && data.milkType in ['Cow', 'Buffalo', 'Both']
+        && data.active is bool
+        && (!('upiId' in data) || (data.upiId is string && data.upiId.size() <= 100))
+        && (!('accountNumber' in data) || (data.accountNumber is string && data.accountNumber.size() <= 32))
+        && (!('ifscCode' in data) || (data.ifscCode is string && data.ifscCode.size() <= 16))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMilkEntry(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'date',
+          'shift', 'milkType', 'quantity', 'fat', 'snf',
+          'rate', 'amount', 'time', 'synced', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'date',
+          'shift', 'milkType', 'quantity', 'fat', 'snf', 'clr',
+          'rate', 'amount', 'time', 'synced', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.farmerId is string && isValidId(data.farmerId)
+        && data.farmerCode is string && data.farmerCode.size() >= 1 && data.farmerCode.size() <= 16
+        && data.farmerName is string && data.farmerName.size() >= 1 && data.farmerName.size() <= 100
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 20
+        && data.shift in ['Morning', 'Evening']
+        && data.milkType in ['Cow', 'Buffalo']
+        && data.quantity is number && data.quantity > 0 && data.quantity <= 10000
+        && data.fat is number && data.fat >= 0 && data.fat <= 20
+        && data.snf is number && data.snf >= 0 && data.snf <= 20
+        && (!('clr' in data) || (data.clr is number && data.clr >= 0 && data.clr <= 60))
+        && data.rate is number && data.rate >= 0 && data.rate <= 1000
+        && data.amount is number && data.amount >= 0 && data.amount <= 1000000
+        && data.time is string && data.time.size() >= 1 && data.time.size() <= 20
+        && data.synced is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidKhataEntry(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'date',
+          'entryType', 'itemName', 'quantity', 'ratePerUnit', 'amount',
+          'notifyFarmer', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'date',
+          'entryType', 'itemName', 'quantity', 'ratePerUnit', 'amount',
+          'notes', 'notifyFarmer', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.farmerId is string && isValidId(data.farmerId)
+        && data.farmerCode is string && data.farmerCode.size() >= 1 && data.farmerCode.size() <= 16
+        && data.farmerName is string && data.farmerName.size() >= 1 && data.farmerName.size() <= 100
+        && data.date is string && data.date.size() >= 1 && data.date.size() <= 24
+        && data.entryType in ['advance', 'feed']
+        && data.itemName is string && data.itemName.size() >= 1 && data.itemName.size() <= 120
+        && data.quantity is number && data.quantity > 0 && data.quantity <= 10000
+        && data.ratePerUnit is number && data.ratePerUnit >= 0 && data.ratePerUnit <= 1000000
+        && data.amount is number && data.amount > 0 && data.amount <= 10000000
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 240))
+        && data.notifyFarmer is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidBill(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'village',
+          'cycleId', 'cycleLabel', 'totalLitres', 'milkAmount', 'deductions',
+          'carryForward', 'netPayable', 'paidAmount', 'paymentMode', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'farmerId', 'farmerCode', 'farmerName', 'village',
+          'cycleId', 'cycleLabel', 'totalLitres', 'milkAmount', 'deductions',
+          'carryForward', 'netPayable', 'paidAmount', 'paymentMode', 'status',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.farmerId is string && isValidId(data.farmerId)
+        && data.farmerCode is string && data.farmerCode.size() >= 1 && data.farmerCode.size() <= 16
+        && data.farmerName is string && data.farmerName.size() >= 1 && data.farmerName.size() <= 100
+        && data.village is string && data.village.size() >= 1 && data.village.size() <= 120
+        && data.cycleId is string && data.cycleId.size() >= 1 && data.cycleId.size() <= 40
+        && data.cycleLabel is string && data.cycleLabel.size() >= 1 && data.cycleLabel.size() <= 80
+        && data.totalLitres is number && data.totalLitres >= 0 && data.totalLitres <= 100000
+        && data.milkAmount is number && data.milkAmount >= 0 && data.milkAmount <= 10000000
+        && data.deductions is number && data.deductions >= 0 && data.deductions <= 10000000
+        && data.carryForward is number && data.carryForward >= -10000000 && data.carryForward <= 10000000
+        && data.netPayable is number && data.netPayable >= -10000000 && data.netPayable <= 10000000
+        && data.paidAmount is number && data.paidAmount >= 0 && data.paidAmount <= 10000000
+        && data.paymentMode in ['Cash', 'UPI', 'Bank Transfer']
+        && data.status in ['pending', 'paid']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRateChart(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'milkType', 'title', 'format', 'effectiveFrom',
+          'dateRangeLabel', 'fileName', 'status',
+          'fatMin', 'fatMax', 'snfMin', 'snfMax',
+          'rateMin', 'rateMax', 'baseRate', 'fatFactor', 'snfFactor',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'milkType', 'title', 'format', 'effectiveFrom',
+          'dateRangeLabel', 'fileName', 'status',
+          'fatMin', 'fatMax', 'snfMin', 'snfMax',
+          'rateMin', 'rateMax', 'baseRate', 'fatFactor', 'snfFactor',
+          'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.milkType in ['Cow', 'Buffalo']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.format is string && data.format.size() >= 1 && data.format.size() <= 64
+        && data.effectiveFrom is string && data.effectiveFrom.size() >= 1 && data.effectiveFrom.size() <= 40
+        && data.dateRangeLabel is string && data.dateRangeLabel.size() >= 1 && data.dateRangeLabel.size() <= 80
+        && data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 120
+        && data.status in ['active', 'archived']
+        && data.fatMin is number && data.fatMin >= 0 && data.fatMin <= 15
+        && data.fatMax is number && data.fatMax >= data.fatMin && data.fatMax <= 20
+        && data.snfMin is number && data.snfMin >= 0 && data.snfMin <= 15
+        && data.snfMax is number && data.snfMax >= data.snfMin && data.snfMax <= 20
+        && data.rateMin is number && data.rateMin >= 0 && data.rateMin <= 500
+        && data.rateMax is number && data.rateMax >= data.rateMin && data.rateMax <= 1000
+        && data.baseRate is number && data.baseRate >= 0 && data.baseRate <= 500
+        && data.fatFactor is number && data.fatFactor >= 0 && data.fatFactor <= 100
+        && data.snfFactor is number && data.snfFactor >= 0 && data.snfFactor <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data, userId) {
+      return data.keys().hasAll(['ownerId', 'title', 'meta', 'badge', 'createdAt'])
+        && data.keys().hasOnly(['ownerId', 'title', 'meta', 'badge', 'createdAt'])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.meta is string && data.meta.size() >= 1 && data.meta.size() <= 160
+        && data.badge in ['Synced', 'Logged']
+        && data.createdAt is timestamp;
+    }
+
+    // --- Dairy Center Root Document ---
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && isValidDairyCenter(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidDairyCenter(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'centerName', 'village', 'centerCode', 'operatorName',
+          'phone', 'autoPrint', 'language', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      // --- Farmers Subcollection ---
+      match /farmers/{farmerId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(farmerId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(farmerId)
+          && isValidFarmer(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && centerExists(userId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(farmerId)
+          && isValidFarmer(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && centerExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'code', 'name', 'phone', 'village', 'milkType',
+            'active', 'upiId', 'accountNumber', 'ifscCode', 'updatedAt'
+          ]);
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(farmerId) && centerExists(userId);
+      }
+
+      // --- Milk Entries Subcollection ---
+      match /milkEntries/{entryId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(entryId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidMilkEntry(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && centerExists(userId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(entryId)
+          && isValidMilkEntry(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && centerExists(userId)
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'milkType', 'quantity', 'fat', 'snf', 'clr', 'rate', 'amount', 'synced', 'updatedAt'
+            ]) ||
+            incoming().diff(existing()).affectedKeys().hasOnly(['synced', 'updatedAt'])
+          );
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(entryId) && centerExists(userId);
+      }
+
+      // --- Khata Entries Subcollection (Append-Only Ledger) ---
+      match /khataEntries/{khataId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(khataId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(khataId)
+          && isValidKhataEntry(incoming(), userId)
+          && incoming().createdAt == request.time
+          && centerExists(userId);
+        allow update: if false;
+        allow delete: if false;
+      }
+
+      // --- Billing Settlements Subcollection ---
+      match /bills/{billId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(billId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(billId)
+          && isValidBill(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && centerExists(userId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(billId)
+          && isValidBill(incoming(), userId)
+          && existing().status != 'paid'
+          && incoming().ownerId == existing().ownerId
+          && incoming().farmerId == existing().farmerId
+          && incoming().cycleId == existing().cycleId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && centerExists(userId)
+          && (
+            // Action: Settle / Pay bill
+            incoming().diff(existing()).affectedKeys().hasOnly(['paidAmount', 'paymentMode', 'status', 'updatedAt']) ||
+            // Action: Recalculate pending bill totals
+            (incoming().status == 'pending' && incoming().diff(existing()).affectedKeys().hasOnly([
+              'totalLitres', 'milkAmount', 'deductions', 'carryForward', 'netPayable', 'updatedAt'
+            ]))
+          );
+        allow delete: if false;
+      }
+
+      // --- Rate Charts Subcollection ---
+      match /rateCharts/{chartId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(chartId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(chartId)
+          && isValidRateChart(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && centerExists(userId);
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(chartId)
+          && isValidRateChart(incoming(), userId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && centerExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'dateRangeLabel', 'updatedAt']);
+        allow delete: if false;
+      }
+
+      // --- Audit Logs Subcollection (Immutable) ---
+      match /auditLogs/{logId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(logId);
+        allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(logId)
+          && isValidAuditLog(incoming(), userId)
+          && incoming().createdAt == request.time
+          && centerExists(userId);
+        allow update: if false;
+        allow delete: if false;
+      }
+    }
+  }
+}

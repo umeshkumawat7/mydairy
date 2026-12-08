@@ -1,0 +1,247 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DairyFlow — Bill #104</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ab385458c971736e===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#15803D',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#DCFCE7',
+        'on-primary-container': '#003916',
+        'secondary': '#436648',
+        'on-secondary': '#FFFFFF',
+        'background': '#F8FAFC',
+        'on-background': '#0F172A',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F172A',
+        'surface-variant': '#F1F5F9',
+        'on-surface-variant': '#627188',
+        'outline': '#E2E8F0',
+        'outline-strong': '#CBD5E1',
+        'warning': '#D97706',
+        'on-warning': '#000000',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#904D00',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#93000A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Spline+Sans+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-background flex flex-col relative">
+
+    <!-- Top App Bar (No Bottom Nav) -->
+    <header class="sticky top-0 z-20 bg-surface border-b border-outline px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../billing-cycle-settlement/BillingCycleSettlement.html" aria-label="Back to Billing and Payouts" class="w-12 h-12 -ml-2 rounded-md inline-flex items-center justify-center text-on-surface hover:bg-surface-variant transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Bill #104</h1>
+      </div>
+      <div class="flex items-center gap-1">
+        <button type="button" aria-label="Print bill on Bluetooth printer" class="w-12 h-12 rounded-md inline-flex items-center justify-center text-primary hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">print</span>
+        </button>
+        <button type="button" aria-label="Share bill on WhatsApp" class="w-12 h-12 -mr-2 rounded-md inline-flex items-center justify-center text-primary hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 px-gutter-lg py-gutter-lg pb-6 flex flex-col gap-gutter-lg">
+
+      <!-- Paper-Style Bill Receipt Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <!-- Receipt Header -->
+        <header class="text-center flex flex-col gap-1 pb-gutter-md border-b border-dashed border-outline-strong">
+          <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Shree Krishna Dairy</h2>
+          <p class="font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Billing Cycle: 01 Dec – 10 Dec 2026</p>
+          <p class="font-title text-title-md text-on-surface tabular-nums pt-1" data-design-text-token="title-md">#104 Ramesh Patel • Behpur</p>
+        </header>
+
+        <!-- Compact 4-Column Entries Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse tabular-nums">
+            <thead>
+              <tr class="border-b border-outline">
+                <th class="py-2 font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date/Shift</th>
+                <th class="py-2 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Litre</th>
+                <th class="py-2 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Fat/SNF</th>
+                <th class="py-2 font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Amt</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline">
+              <tr>
+                <td class="py-2 font-body text-label-sm text-on-surface" data-design-text-token="label-sm">01 Dec (M)</td>
+                <td class="py-2 font-body text-label-sm text-on-surface text-right" data-design-text-token="label-sm">5.5 L</td>
+                <td class="py-2 font-body text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">6.8 / 8.9</td>
+                <td class="py-2 font-label text-label-sm text-on-surface text-right" data-design-text-token="label-sm">₹288.20</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-body text-label-sm text-on-surface" data-design-text-token="label-sm">01 Dec (E)</td>
+                <td class="py-2 font-body text-label-sm text-on-surface text-right" data-design-text-token="label-sm">5.0 L</td>
+                <td class="py-2 font-body text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">6.6 / 8.8</td>
+                <td class="py-2 font-label text-label-sm text-on-surface text-right" data-design-text-token="label-sm">₹255.00</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-body text-label-sm text-on-surface" data-design-text-token="label-sm">02 Dec (M)</td>
+                <td class="py-2 font-body text-label-sm text-on-surface text-right" data-design-text-token="label-sm">6.0 L</td>
+                <td class="py-2 font-body text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">6.9 / 9.0</td>
+                <td class="py-2 font-label text-label-sm text-on-surface text-right" data-design-text-token="label-sm">₹321.00</td>
+              </tr>
+              <tr>
+                <td class="py-2 font-body text-label-sm text-on-surface" data-design-text-token="label-sm">02 Dec (E)</td>
+                <td class="py-2 font-body text-label-sm text-on-surface text-right" data-design-text-token="label-sm">5.2 L</td>
+                <td class="py-2 font-body text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">6.7 / 8.8</td>
+                <td class="py-2 font-label text-label-sm text-on-surface text-right" data-design-text-token="label-sm">₹269.36</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="pt-2 text-center font-body text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">... +16 more shift entries (58.5 L total)</p>
+        </div>
+
+        <!-- Dashed Divider & Calculation Summary -->
+        <div class="pt-gutter-md border-t border-dashed border-outline-strong flex flex-col gap-gutter-sm tabular-nums">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Total Milk Amount</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">₹3,100.00</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Less: Advance &amp; Pashu Aahar</span>
+            <span class="font-title text-title-md text-error" data-design-text-token="title-md">-₹500.00</span>
+          </div>
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Previous Carry-Forward</span>
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">₹0.00</span>
+          </div>
+        </div>
+
+        <!-- Highlighted Net Payable Row -->
+        <div class="bg-primary-container border border-primary rounded-md px-gutter-md py-gutter-md flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Net Payable</span>
+          <span class="font-display text-display-lg-mobile text-primary tabular-nums" data-design-text-token="display-lg-mobile">₹2,600.00</span>
+        </div>
+      </article>
+
+      <!-- Settlement Input Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="outlined" aria-label="Settlement Payment" class="bg-surface border border-outline rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Amount Paying Now (₹)</span>
+          <input type="text" inputmode="numeric" value="2,600" class="w-full min-h-12 px-gutter-md rounded-md bg-background border border-outline-strong text-on-surface font-headline text-headline-lg tabular-nums focus:border-primary focus:ring-2 focus:ring-primary-container focus:outline-none">
+          <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Edit for partial payment</span>
+        </label>
+
+        <!-- Payment Mode Chips Row -->
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Payment Mode</span>
+          <div class="flex items-center gap-gutter-sm flex-wrap">
+            <button type="button" class="min-h-12 px-4 rounded-full bg-primary text-on-primary font-label text-label-lg">
+              <span data-design-text-token="label-lg">Cash</span>
+            </button>
+            <button type="button" class="min-h-12 px-4 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-variant">
+              <span data-design-text-token="label-lg">UPI</span>
+            </button>
+            <button type="button" class="min-h-12 px-4 rounded-full bg-surface border border-outline text-on-surface font-label text-label-lg hover:bg-surface-variant">
+              <span data-design-text-token="label-lg">Bank Transfer</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Sticky Bottom Action Bar (No Bottom Nav) -->
+    <div class="sticky bottom-0 z-20 bg-surface border-t border-outline px-gutter-lg py-gutter-md flex items-center gap-gutter-md">
+      <!-- COMPONENT: button-secondary -->
+      <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-[38%] min-h-12 px-3 rounded-md bg-surface text-on-surface border border-outline-strong font-label text-label-sm inline-flex items-center justify-center gap-1.5 whitespace-nowrap hover:bg-surface-variant transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">share</span>
+        <span data-design-text-token="label-sm">Share PDF</span>
+      </button>
+
+      <!-- COMPONENT: button-with-icon -->
+      <a href="../billing-cycle-settlement/BillingCycleSettlement.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-[62%] min-h-12 px-gutter-md rounded-md bg-primary text-on-primary font-label text-label-lg inline-flex items-center justify-center gap-1.5 whitespace-nowrap hover:opacity-95 transition-colors duration-state-change">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+        <span data-design-text-token="label-lg">Mark as Paid</span>
+      </a>
+    </div>
+
+  </div>
+
+
+</body></html>
